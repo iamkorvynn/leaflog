@@ -7,6 +7,7 @@ import '../widgets/animated_primitives.dart';
 import '../widgets/leaf_icons.dart';
 import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
+import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
 import 'seasonal_screen.dart';
@@ -48,6 +49,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Seasonal calendar',
       subtitle: 'Season progress, care focus, and next 60 days',
       builder: (_) => const SeasonalScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.flask,
+      title: 'Fertilizer calculator',
+      subtitle: 'Calculate dilution doses and log feedings',
+      builder: (_) => const FertilizerScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
