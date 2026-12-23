@@ -11,6 +11,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/leaf_illustrations.dart';
 import '../widgets/plant_card.dart';
 import '../widgets/task_row.dart';
+import 'achievements_screen.dart';
 import 'add_edit_plant_screen.dart';
 import 'garden_hub_screen.dart';
 import 'history_stats_screen.dart';
@@ -110,6 +111,21 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    IconButton.filledTonal(
+                      tooltip: 'Streaks & achievements',
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          LeafPageRoute(
+                            builder: (_) => const AchievementsScreen(),
+                          ),
+                        );
+                      },
+                      icon: const PhosphorIcon(
+                        PhosphorIconsRegular.sparkle,
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     IconButton.filledTonal(
                       tooltip: 'Garden tools',
                       onPressed: () {
