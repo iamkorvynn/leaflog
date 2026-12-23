@@ -186,3 +186,11 @@ JSON backup to validate it in detail — format version, record counts,
 duplicate ids, and broken references — before deciding to import.
 Validation never changes your data; importing replaces everything and
 asks for confirmation first.
+
+## Deep Statistics
+
+**Garden tools → Deep statistics** (or the chart button on History &
+stats) breaks your care history down by room and species, charts weekly
+adherence (completed vs skipped care over the last eight weeks), shows
+the mix of action types, and scores care consistency from recent active
+days and your completed-vs-skipped ratio. Tap a room to see its plants.
