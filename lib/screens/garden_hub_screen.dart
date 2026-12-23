@@ -7,6 +7,7 @@ import '../widgets/animated_primitives.dart';
 import '../widgets/leaf_icons.dart';
 import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
+import 'health_screen.dart';
 import 'history_stats_screen.dart';
 
 class _HubEntry {
@@ -28,6 +29,12 @@ class GardenHubScreen extends StatelessWidget {
   const GardenHubScreen({super.key});
 
   List<_HubEntry> _entries() => [
+        _HubEntry(
+          icon: PhosphorIconsDuotone.leaf,
+          title: 'Health history',
+          subtitle: 'Track plant health scores and trends over time',
+          builder: (_) => const HealthScreen(),
+        ),
         _HubEntry(
           icon: PhosphorIconsDuotone.chartBar,
           title: 'History & stats',
