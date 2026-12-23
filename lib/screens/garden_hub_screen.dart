@@ -9,6 +9,7 @@ import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
 import 'achievements_screen.dart';
 import 'digest_screen.dart';
+import 'export_screen.dart';
 import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
@@ -104,6 +105,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Reminder digest',
       subtitle: 'Daily care summary with quiet hours',
       builder: (_) => const DigestScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsRegular.export,
+      title: 'Export & backup',
+      subtitle: 'CSV export and backup restore validation',
+      builder: (_) => const ExportScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
