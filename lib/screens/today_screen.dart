@@ -12,6 +12,7 @@ import '../widgets/leaf_illustrations.dart';
 import '../widgets/task_row.dart';
 import 'add_edit_plant_screen.dart';
 import 'plant_detail_screen.dart';
+import 'weather_screen.dart';
 
 /// Today's care checklist grouped by action (Water, Mist, Feed, Prune, Repot),
 /// with animated progress ring, swipe/tap completion with Undo, and all-done
@@ -68,7 +69,54 @@ class TodayScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Today', style: theme.textTheme.headlineMedium),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
+                    FadeSlideEntrance(
+                      child: BouncyPress(
+                        onTap: () => Navigator.of(context).push(
+                          LeafPageRoute(
+                            builder: (_) => const WeatherScreen(),
+                          ),
+                        ),
+                        child: Card(
+                          color: scheme.surfaceContainerLow,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              LeafTheme.radiusButton,
+                            ),
+                            side: BorderSide(color: scheme.outlineVariant),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 11,
+                            ),
+                            child: Row(
+                              children: [
+                                LeafIcons.duotone(
+                                  PhosphorIconsDuotone.cloudRain,
+                                  size: 20,
+                                  primaryColor: scheme.primary,
+                                  secondaryColor: LeafColors.sage,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    'Weather & watering forecast',
+                                    style: theme.textTheme.labelLarge,
+                                  ),
+                                ),
+                                PhosphorIcon(
+                                  PhosphorIconsRegular.caretRight,
+                                  size: 16,
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
                     if (hasPlants)
                       FadeSlideEntrance(
                         child: Card(
