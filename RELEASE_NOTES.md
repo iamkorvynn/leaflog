@@ -1,8 +1,14 @@
 # LeafLog v1.0.0 Release Notes
 
-**Release date:** 2026-12-24  
+**Release date:** 2026-12-25  
 **Version:** `1.0.0+1`  
 **Application ID:** `com.iamkorvynn.leaflog`
+
+## Verification
+
+- `flutter analyze`: clean, no issues.
+- `flutter test -j 1`: 218/218 tests passed.
+- Release APK (`leaflog-1.0.0.apk`) built by GitHub Actions on the `v1.0.0` tag, which re-runs analyze and the full test suite before building.
 
 ## Highlights
 
