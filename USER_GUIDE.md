@@ -177,3 +177,12 @@ hours (overnight windows such as 22:00–07:00 are supported; a digest that
 would land in quiet hours is held until they end). Reminders are
 preference-only in this version — LeafLog does not schedule background
 notifications — and the preview can be copied as plain text.
+
+## Export & Backup Tools
+
+**Profile → Export & backup tools** generates CSV for plants, care logs,
+and growth notes (tap a kind to view and copy it), and lets you paste a
+JSON backup to validate it in detail — format version, record counts,
+duplicate ids, and broken references — before deciding to import.
+Validation never changes your data; importing replaces everything and
+asks for confirmation first.
