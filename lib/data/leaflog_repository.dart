@@ -61,6 +61,13 @@ class UserPreferences {
     this.reminderMinute = 0,
     this.onboardingCompleted = false,
     this.defaultGreetingName,
+    this.quietHoursEnabled = false,
+    this.quietStartHour = 22,
+    this.quietStartMinute = 0,
+    this.quietEndHour = 7,
+    this.quietEndMinute = 0,
+    this.digestEnabled = false,
+    this.hemisphere = 'northern',
   });
 
   final AppThemeChoice themeMode;
@@ -70,6 +77,13 @@ class UserPreferences {
   final int reminderMinute;
   final bool onboardingCompleted;
   final String? defaultGreetingName;
+  final bool quietHoursEnabled;
+  final int quietStartHour;
+  final int quietStartMinute;
+  final int quietEndHour;
+  final int quietEndMinute;
+  final bool digestEnabled;
+  final String hemisphere;
 
   UserPreferences copyWith({
     AppThemeChoice? themeMode,
@@ -80,6 +94,13 @@ class UserPreferences {
     bool? onboardingCompleted,
     String? defaultGreetingName,
     bool clearGreetingName = false,
+    bool? quietHoursEnabled,
+    int? quietStartHour,
+    int? quietStartMinute,
+    int? quietEndHour,
+    int? quietEndMinute,
+    bool? digestEnabled,
+    String? hemisphere,
   }) {
     return UserPreferences(
       themeMode: themeMode ?? this.themeMode,
@@ -91,6 +112,13 @@ class UserPreferences {
       defaultGreetingName: clearGreetingName
           ? null
           : (defaultGreetingName ?? this.defaultGreetingName),
+      quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
+      quietStartHour: quietStartHour ?? this.quietStartHour,
+      quietStartMinute: quietStartMinute ?? this.quietStartMinute,
+      quietEndHour: quietEndHour ?? this.quietEndHour,
+      quietEndMinute: quietEndMinute ?? this.quietEndMinute,
+      digestEnabled: digestEnabled ?? this.digestEnabled,
+      hemisphere: hemisphere ?? this.hemisphere,
     );
   }
 }
@@ -105,6 +133,18 @@ class LeafLogRepository {
   final DateTime Function() _clock;
 
   DateTime get _now => _clock();
+
+  /// Returns the current timestamp from the repository's injected clock.
+  ///
+  /// Exposed publicly so repository extensions defined in separate files can
+  /// share deterministic clock behavior in production and tests.
+  DateTime repositoryNow() => _now;
+
+  /// Trims [value] and returns `null` when it is null or whitespace-only.
+  ///
+  /// Exposed publicly so repository extensions defined in separate files can
+  /// normalize optional text fields consistently without duplicating helpers.
+  String? nullIfBlank(String? value) => _nullIfBlank(value);
 
   // ---------------------------------------------------------------------------
   // Reactive streams
@@ -564,6 +604,13 @@ class LeafLogRepository {
             reminderMinute: Value(prefs.reminderMinute),
             onboardingCompleted: Value(prefs.onboardingCompleted),
             defaultGreetingName: Value(_nullIfBlank(prefs.defaultGreetingName)),
+            quietHoursEnabled: Value(prefs.quietHoursEnabled),
+            quietStartHour: Value(prefs.quietStartHour),
+            quietStartMinute: Value(prefs.quietStartMinute),
+            quietEndHour: Value(prefs.quietEndHour),
+            quietEndMinute: Value(prefs.quietEndMinute),
+            digestEnabled: Value(prefs.digestEnabled),
+            hemisphere: Value(prefs.hemisphere),
           ),
         );
   }
@@ -602,10 +649,10 @@ class LeafLogRepository {
 
     final backup = result.backup!;
     await db.transaction(() async {
-      await db.delete(db.growthNotes).go();
-      await db.delete(db.careLogs).go();
-      await db.delete(db.careSchedules).go();
-      await db.delete(db.plants).go();
+      // Preserve schema v2 preference columns that backup v1 does not include.
+      final existingSettings = await getSettings();
+
+      await _deleteAllUserData();
 
       for (final p in backup.plants) {
         await db.into(db.plants).insert(_plantToCompanion(p));
@@ -630,6 +677,13 @@ class LeafLogRepository {
               reminderMinute: Value(backup.settings.reminderMinute),
               onboardingCompleted: Value(backup.settings.onboardingCompleted),
               defaultGreetingName: Value(backup.settings.defaultGreetingName),
+              quietHoursEnabled: Value(existingSettings.quietHoursEnabled),
+              quietStartHour: Value(existingSettings.quietStartHour),
+              quietStartMinute: Value(existingSettings.quietStartMinute),
+              quietEndHour: Value(existingSettings.quietEndHour),
+              quietEndMinute: Value(existingSettings.quietEndMinute),
+              digestEnabled: Value(existingSettings.digestEnabled),
+              hemisphere: Value(existingSettings.hemisphere),
             ),
           );
     });
@@ -637,13 +691,10 @@ class LeafLogRepository {
     return result;
   }
 
-  /// Deletes all user plants, schedules, logs, and growth notes.
+  /// Deletes all user plants, schedules, logs, growth notes, and garden data.
   Future<void> clearAllData({bool resetSettings = false}) async {
     await db.transaction(() async {
-      await db.delete(db.growthNotes).go();
-      await db.delete(db.careLogs).go();
-      await db.delete(db.careSchedules).go();
-      await db.delete(db.plants).go();
+      await _deleteAllUserData();
       if (resetSettings) {
         await db.into(db.appSettings).insertOnConflictUpdate(
               const AppSettingsCompanion(
@@ -655,10 +706,36 @@ class LeafLogRepository {
                 reminderMinute: Value(0),
                 onboardingCompleted: Value(false),
                 defaultGreetingName: Value(null),
+                quietHoursEnabled: Value(false),
+                quietStartHour: Value(22),
+                quietStartMinute: Value(0),
+                quietEndHour: Value(7),
+                quietEndMinute: Value(0),
+                digestEnabled: Value(false),
+                hemisphere: Value('northern'),
               ),
             );
       }
     });
+  }
+
+  Future<void> _deleteAllUserData() async {
+    await db.delete(db.pestTreatments).go();
+    await db.delete(db.pestIncidents).go();
+    await db.delete(db.healthSnapshots).go();
+    await db.delete(db.fertilizerLogs).go();
+    await db.delete(db.lightLogs).go();
+    await db.delete(db.plantTags).go();
+    await db.delete(db.plantPhotos).go();
+    await db.delete(db.propagations).go();
+    await db.delete(db.weatherEntries).go();
+    await db.delete(db.wishlistItems).go();
+    await db.delete(db.achievementUnlocks).go();
+    await db.delete(db.savedFilters).go();
+    await db.delete(db.growthNotes).go();
+    await db.delete(db.careLogs).go();
+    await db.delete(db.careSchedules).go();
+    await db.delete(db.plants).go();
   }
 
   // ---------------------------------------------------------------------------
@@ -843,6 +920,13 @@ class LeafLogRepository {
         reminderMinute: row.reminderMinute,
         onboardingCompleted: row.onboardingCompleted,
         defaultGreetingName: row.defaultGreetingName,
+        quietHoursEnabled: row.quietHoursEnabled,
+        quietStartHour: row.quietStartHour,
+        quietStartMinute: row.quietStartMinute,
+        quietEndHour: row.quietEndHour,
+        quietEndMinute: row.quietEndMinute,
+        digestEnabled: row.digestEnabled,
+        hemisphere: row.hemisphere,
       );
 
   BackupSettings _prefsToBackup(UserPreferences prefs) => BackupSettings(
