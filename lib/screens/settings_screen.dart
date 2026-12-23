@@ -12,6 +12,7 @@ import '../theme/leaflog_theme.dart';
 import '../widgets/animated_primitives.dart';
 import '../widgets/leaf_icons.dart';
 import 'about_licences_screen.dart';
+import 'digest_screen.dart';
 import 'history_stats_screen.dart';
 
 /// Profile & settings screen: theme, units, reminder preference (explicitly
@@ -299,6 +300,29 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   onTap: () => Navigator.of(context).push(
                     LeafPageRoute(builder: (_) => const HistoryStatsScreen()),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            FadeSlideEntrance(
+              delay: const Duration(milliseconds: 60),
+              child: Card(
+                color: scheme.surfaceContainer,
+                child: ListTile(
+                  leading: LeafIcons.duotone(
+                    PhosphorIconsDuotone.bell,
+                    size: 22,
+                    primaryColor: scheme.primary,
+                  ),
+                  title: const Text('Reminder digest & quiet hours'),
+                  subtitle: const Text('Daily summary preview and hold times'),
+                  trailing: const PhosphorIcon(
+                    PhosphorIconsRegular.caretRight,
+                    size: 18,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    LeafPageRoute(builder: (_) => const DigestScreen()),
                   ),
                 ),
               ),
