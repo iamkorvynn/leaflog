@@ -9,6 +9,7 @@ import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
+import 'seasonal_screen.dart';
 import 'weather_screen.dart';
 
 class _HubEntry {
@@ -30,31 +31,37 @@ class GardenHubScreen extends StatelessWidget {
   const GardenHubScreen({super.key});
 
   List<_HubEntry> _entries() => [
-        _HubEntry(
-          icon: PhosphorIconsDuotone.leaf,
-          title: 'Health history',
-          subtitle: 'Track plant health scores and trends over time',
-          builder: (_) => const HealthScreen(),
-        ),
-        _HubEntry(
-          icon: PhosphorIconsDuotone.cloudRain,
-          title: 'Weather & forecast',
-          subtitle: 'Log local weather and adjust watering schedules',
-          builder: (_) => const WeatherScreen(),
-        ),
-        _HubEntry(
-          icon: PhosphorIconsDuotone.chartBar,
-          title: 'History & stats',
-          subtitle: 'Weekly care rhythm, streaks, and past actions',
-          builder: (_) => const HistoryStatsScreen(),
-        ),
-        _HubEntry(
-          icon: PhosphorIconsDuotone.info,
-          title: 'About & licences',
-          subtitle: 'Privacy overview, fonts, and icon attributions',
-          builder: (_) => const AboutLicencesScreen(),
-        ),
-      ];
+    _HubEntry(
+      icon: PhosphorIconsDuotone.leaf,
+      title: 'Health history',
+      subtitle: 'Track plant health scores and trends over time',
+      builder: (_) => const HealthScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.cloudRain,
+      title: 'Weather & forecast',
+      subtitle: 'Log local weather and adjust watering schedules',
+      builder: (_) => const WeatherScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsRegular.calendarBlank,
+      title: 'Seasonal calendar',
+      subtitle: 'Season progress, care focus, and next 60 days',
+      builder: (_) => const SeasonalScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.chartBar,
+      title: 'History & stats',
+      subtitle: 'Weekly care rhythm, streaks, and past actions',
+      builder: (_) => const HistoryStatsScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.info,
+      title: 'About & licences',
+      subtitle: 'Privacy overview, fonts, and icon attributions',
+      builder: (_) => const AboutLicencesScreen(),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -116,8 +123,9 @@ class GardenHubScreen extends StatelessWidget {
                           Text(
                             'Your garden',
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: scheme.onPrimaryContainer
-                                  .withValues(alpha: 0.8),
+                              color: scheme.onPrimaryContainer.withValues(
+                                alpha: 0.8,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -146,8 +154,9 @@ class GardenHubScreen extends StatelessWidget {
                                 ? 'Add a plant anytime to start tracking care.'
                                 : '$activeCount active in your local collection',
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: scheme.onPrimaryContainer
-                                  .withValues(alpha: 0.85),
+                              color: scheme.onPrimaryContainer.withValues(
+                                alpha: 0.85,
+                              ),
                             ),
                           ),
                         ],
@@ -161,10 +170,7 @@ class GardenHubScreen extends StatelessWidget {
           const SizedBox(height: LeafTheme.sectionGap),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(
-              'Tools',
-              style: theme.textTheme.titleLarge,
-            ),
+            child: Text('Tools', style: theme.textTheme.titleLarge),
           ),
           for (var i = 0; i < entries.length; i++) ...[
             if (i > 0) const SizedBox(height: 12),
@@ -191,9 +197,7 @@ class _HubEntryTile extends StatelessWidget {
 
     return BouncyPress(
       onTap: () {
-        Navigator.of(context).push(
-          LeafPageRoute(builder: entry.builder),
-        );
+        Navigator.of(context).push(LeafPageRoute(builder: entry.builder));
       },
       child: Card(
         color: scheme.surfaceContainer,
@@ -225,10 +229,7 @@ class _HubEntryTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      entry.title,
-                      style: theme.textTheme.titleMedium,
-                    ),
+                    Text(entry.title, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 2),
                     Text(
                       entry.subtitle,
