@@ -16,6 +16,7 @@ import '../widgets/leaf_icons.dart';
 import '../widgets/plant_photo.dart';
 import '../widgets/stat_tile.dart';
 import 'add_edit_plant_screen.dart';
+import 'health_screen.dart';
 
 /// Plant detail screen featuring Hero photo header, animated health ring,
 /// care stat tiles, next-care schedule with snooze/skip, quick log actions,
@@ -688,6 +689,71 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                     ),
                   ),
                 ],
+                const SizedBox(height: 26),
+                BouncyPress(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      LeafPageRoute(
+                        builder: (_) => HealthScreen(plantId: plant.id),
+                      ),
+                    );
+                  },
+                  child: Card(
+                    color: scheme.surfaceContainer,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(LeafTheme.radiusCard),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: LeafColors.sage.withValues(alpha: 0.28),
+                            ),
+                            child: Center(
+                              child: LeafIcons.duotone(
+                                PhosphorIconsDuotone.leaf,
+                                size: 20,
+                                primaryColor: scheme.primary,
+                                secondaryColor: LeafColors.sage,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Health history',
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                Text(
+                                  'Track health scores and trends over time',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          PhosphorIcon(
+                            PhosphorIconsRegular.caretRight,
+                            size: 18,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 26),
                 Row(
                   children: [
