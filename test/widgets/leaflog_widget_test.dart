@@ -347,6 +347,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect((await tester.runAsync(() => h.repo.getSettings()))!.unitSystem.name, 'imperial');
 
+    await tester.scrollUntilVisible(
+      find.text('Reminder preference'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Reminder preference'));
     await tester.pump(const Duration(milliseconds: 400));
     expect((await tester.runAsync(() => h.repo.getSettings()))!.notificationsEnabled, isTrue);
