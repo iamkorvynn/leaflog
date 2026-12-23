@@ -19,6 +19,7 @@ import 'add_edit_plant_screen.dart';
 import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'light_screen.dart';
+import 'pest_screen.dart';
 
 /// Plant detail screen featuring Hero photo header, animated health ring,
 /// care stat tiles, next-care schedule with snooze/skip, quick log actions,
@@ -869,6 +870,70 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                                 ),
                                 Text(
                                   'Log daily light hours and track adequacy',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          PhosphorIcon(
+                            PhosphorIconsRegular.caretRight,
+                            size: 18,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                BouncyPress(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      LeafPageRoute(
+                        builder: (_) => PestScreen(plantId: plant.id),
+                      ),
+                    );
+                  },
+                  child: Card(
+                    color: scheme.surfaceContainer,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(LeafTheme.radiusCard),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: LeafColors.sage.withValues(alpha: 0.28),
+                            ),
+                            child: Center(
+                              child: PhosphorIcon(
+                                PhosphorIconsFill.warningCircle,
+                                size: 20,
+                                color: scheme.primary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Pests & disease',
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                Text(
+                                  'Track incidents, treatments, and recovery',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: scheme.onSurfaceVariant,
                                   ),
