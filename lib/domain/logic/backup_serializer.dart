@@ -277,7 +277,7 @@ abstract final class BackupSerializer {
       reminderHour: hour,
       reminderMinute: minute,
       onboardingCompleted: onboarding,
-      defaultGreetingName: greeting as String?,
+      defaultGreetingName: greeting is String ? greeting : null,
     );
   }
 
