@@ -119,3 +119,15 @@ Open **Light log** from **Garden tools** to view entries across your garden grou
 - **Adequacy analysis**: Shows percent on target, Low/Adequate/High counts, 7-day average daily hours, consecutive adequate-day streak, and tailored placement advice.
 - **Weekly light bars**: An animated 6-week bar chart highlights daily averages (with a shaded target band when scoped to a single plant). Tap any bar or week label to inspect that week.
 - **Undo delete**: Removing a light entry shows a SnackBar with **Undo** to restore it.
+
+
+## Pests & Disease
+
+Open **Pests & disease** from **Garden tools** to track incidents across your garden, or from any **Plant detail** screen to focus on a single plant.
+
+- **Log an incident**: Choose a plant, enter the pest or disease name, select a severity (**Low**, **Moderate**, **High**, or **Critical**) and status (**Active**, **Treating**, **Monitoring**, or **Resolved**), pick the detected date, and add an optional note.
+- **Filter & prioritize**: Filter between **All**, **Open**, and **Resolved** incidents. Open incidents are sorted with the highest severity and longest-open entries first.
+- **Summary metrics**: View counts of open, resolved, and treatment-overdue incidents, average resolution time once incidents are resolved, and a breakdown by severity.
+- **Treatment cadence**: LeafLog computes the next treatment due date from your latest treatment (or detection date when untreated) using severity-based intervals (Critical 2 days, High 3 days, Moderate 5 days, Low 7 days) and flags overdue follow-ups.
+- **Detail & treatment log**: Tap any incident to open its detail sheet, update its status, view recovery progress, log treatments (automatically shifting an **Active** incident to **Treating**), or delete individual treatments.
+- **Undo delete**: Deleting an incident shows a SnackBar with **Undo** to restore both the incident and its logged treatments.
