@@ -63,7 +63,18 @@ LeafLog is a calm, offline-first plant-care tracker. It **starts completely empt
 
 Open **Garden tools** from the top bar on **Home** to reach utilities and reference pages from one place. Currently available:
 
+- **Health history**: Track dated plant health scores, grades, trends, and sparklines over time.
 - **History & stats**: Jump directly to your weekly care chart, streaks, and log history.
 - **About & licences**: Review LeafLog's offline privacy details and open-source licences.
 
 Additional garden tools will appear in this hub as they are added.
+
+## Health History
+
+Open **Health history** from **Garden tools** to view scores across your garden, or from any **Plant detail** screen to filter to a single plant.
+
+- **Summary card**: Shows your latest score ring, qualitative grade (Thriving, Healthy, Watch, Struggling, or Critical), trend direction vs the previous snapshot (with a 2-point deadband), average, best, lowest, and total count.
+- **Score trend chart**: An animated sparkline plots your recorded scores chronologically and displays a 3-point moving average once two or more snapshots exist.
+- **Record snapshot**: Pick a plant, drag the 0–100 score slider (or tap **Use current computed score** to pull the plant's schedule adherence score), choose a date, and add an optional note.
+- **Undo delete**: Removing a snapshot shows a SnackBar with **Undo** to restore it.
+- **Check-in nudge**: If no snapshot exists or the latest is older than 14 days, LeafLog highlights that it is time for a fresh check-in.
