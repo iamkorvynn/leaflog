@@ -16,6 +16,7 @@ import 'propagation_screen.dart';
 import 'seasonal_screen.dart';
 import 'tags_screen.dart';
 import 'weather_screen.dart';
+import 'wishlist_screen.dart';
 
 class _HubEntry {
   const _HubEntry({
@@ -83,6 +84,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Tags & bulk actions',
       subtitle: 'Group plants into collections and act in bulk',
       builder: (_) => const TagsScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsRegular.sparkle,
+      title: 'Wishlist',
+      subtitle: 'Plants you hope to bring home, with target prices',
+      builder: (_) => const WishlistScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
