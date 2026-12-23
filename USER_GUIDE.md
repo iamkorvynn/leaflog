@@ -152,3 +152,11 @@ Group plants with tags (for example "balcony" or "pet safe") from
 Tap a tag collection to filter the list, select plants with the checkboxes,
 then archive, unarchive, water, or tag them all at once. Tag names are
 stored lower-case; duplicates are ignored.
+
+## Wishlist
+
+Keep a list of plants you hope to acquire from **Garden tools → Wishlist**
+(or the sparkle button on **My plants**), each with priority, an optional
+target price, and notes. Mark an item acquired when it comes home, then use
+**Add as plant** to start tracking its care. Prices are stored as plain
+amounts; LeafLog does not assume a currency.
