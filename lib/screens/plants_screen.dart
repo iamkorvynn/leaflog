@@ -12,6 +12,7 @@ import '../widgets/leaf_illustrations.dart';
 import '../widgets/plant_card.dart';
 import 'add_edit_plant_screen.dart';
 import 'plant_detail_screen.dart';
+import 'tags_screen.dart';
 
 /// Plants collection screen with search, room chips, light/due filters,
 /// sorting, grid/list toggle, and empty/no-results states.
@@ -250,6 +251,17 @@ class _PlantsScreenState extends State<PlantsScreen> {
                       ],
                     ),
                   ),
+                  IconButton.filledTonal(
+                    tooltip: 'Tags & bulk actions',
+                    onPressed: () => Navigator.of(context).push(
+                      LeafPageRoute(builder: (_) => const TagsScreen()),
+                    ),
+                    icon: const PhosphorIcon(
+                      PhosphorIconsRegular.leaf,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   IconButton.filledTonal(
                     tooltip: _gridView ? 'List view' : 'Grid view',
                     onPressed: () => setState(() => _gridView = !_gridView),
