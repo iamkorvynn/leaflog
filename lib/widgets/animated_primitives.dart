@@ -144,16 +144,22 @@ class AnimatedCounter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    if (reduce) {
-      return Text('$prefix$value$suffix', style: style);
-    }
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: value.toDouble()),
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      builder: (context, current, _) {
-        return Text('$prefix${current.round()}$suffix', style: style);
-      },
+    // Screen readers hear the settled value once, not every animated step.
+    return Semantics(
+      label: '$prefix$value$suffix',
+      child: ExcludeSemantics(
+        child: reduce
+            ? Text('$prefix$value$suffix', style: style)
+            : TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: value.toDouble()),
+                duration: duration,
+                curve: Curves.easeOutCubic,
+                builder: (context, current, _) {
+                  return Text('$prefix${current.round()}$suffix',
+                      style: style);
+                },
+              ),
+      ),
     );
   }
 }
@@ -208,13 +214,17 @@ class AnimatedProgressRing extends StatelessWidget {
       );
     }
 
-    if (reduce) return buildPaint(clamped);
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: clamped),
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      builder: (context, value, _) => buildPaint(value),
+    final ring = reduce
+        ? buildPaint(clamped)
+        : TweenAnimationBuilder<double>(
+            tween: Tween<double>(end: clamped),
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => buildPaint(value),
+          );
+    return Semantics(
+      label: 'Progress ${(clamped * 100).round()} percent',
+      child: ring,
     );
   }
 }
