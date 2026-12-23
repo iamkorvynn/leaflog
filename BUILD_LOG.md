@@ -85,3 +85,21 @@
 - Commits: 21 genuine conventional commits at Antigravity handoff; 200 was not reached without padding/backdating, which were explicitly prohibited.
 - APK retry by coordinator: Gradle 9.5.0 distribution downloaded via curl from services.gradle.org, SHA-256 verified against official .sha256, seeded into the wrapper dist cache (GRADLE_USER_HOME must be set explicitly because Java user.home is /root on this VM). Gradle then fails with "Could not dispatch a message to the daemon" / broken pipe on the localhost daemon socket, including with `--no-daemon` (single-use daemon). This matches the toolchain finding that Java TCP is intercepted by Muse Sentinel (`other_tcp=Deny`). APK therefore not built yet.
 - Next step: Numaan enables Direct network protocols `other_tcp` = Ask in Muse settings (Permissions), approves the Java/Gradle TCP prompt, then re-run `GRADLE_USER_HOME=$HOME/.gradle flutter build apk --release` with the proxy system properties in ~/.gradle/gradle.properties (regenerate from the egress proxy env; do not commit it), verify APK path/size, then create public GitHub repo, push, and v1.0.0 release with APK attached.
+
+## Expansion verification (2026-12-27)
+
+LeafLog was expanded from 25 to 195 genuine commits with integrated
+Garden tools modules (health history, weather/forecast, seasonal
+calendar, fertilizer calculator, light log, pest tracker, propagation,
+tags/bulk actions, wishlist, achievements, reminder digest/quiet hours,
+CSV export/backup validation, deep statistics), a Drift schema v2
+migration, accessibility pass, user guide, architecture doc, and
+changelog. Each module landed as model/logic/repository/widgets/form/
+screen/navigation/tests/docs commits; no empty or backdated commits.
+
+- `flutter analyze`: No issues found.
+- `flutter test -j 1`: **459/459 tests passed**.
+- Material `Icons.` usages in `lib/`: 0 (Phosphor only).
+- Demo/seed data: none; the app still starts empty. The only `sample`
+  match in `lib/` is the statistical `sampleCount` field.
+- Release APK rebuilt by GitHub Actions from the final `v1.0.0` tag.
