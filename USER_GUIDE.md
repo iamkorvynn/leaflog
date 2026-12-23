@@ -131,3 +131,16 @@ Open **Pests & disease** from **Garden tools** to track incidents across your ga
 - **Treatment cadence**: LeafLog computes the next treatment due date from your latest treatment (or detection date when untreated) using severity-based intervals (Critical 2 days, High 3 days, Moderate 5 days, Low 7 days) and flags overdue follow-ups.
 - **Detail & treatment log**: Tap any incident to open its detail sheet, update its status, view recovery progress, log treatments (automatically shifting an **Active** incident to **Treating**), or delete individual treatments.
 - **Undo delete**: Deleting an incident shows a SnackBar with **Undo** to restore both the incident and its logged treatments.
+
+
+## Propagation
+
+Open **Propagation** from **Garden tools** to track cuttings and divisions across your garden, or from any **Plant detail** screen (**Propagations**) to focus on a single parent plant.
+
+- **Add a propagation**: Choose an optional parent plant (leave it as **None (standalone cutting)** when starting without a parent record), pick a method (**Water**, **Soil**, **Division**, **Leaf cutting**, **Stem cutting**, or **Air layering**), choose an initial status, set the start date, and add an optional note.
+- **Rooting windows**: LeafLog tracks elapsed days against typical rooting estimates by method (Division 7 days, Water 14 days, Stem cutting 18 days, Soil 21 days, Leaf cutting 28 days, Air layering 42 days) and flags active entries that run past the estimate.
+- **Summary metrics**: View your success rate ring (rooted and potted over decided outcomes), average days to root once entries carry a rooted date, counts by lifecycle stage, and an overdue alert banner when needed.
+- **Filter by status**: Switch between **All**, **Started**, **Rooting**, **Rooted**, **Potted**, and **Failed** using the filter chips.
+- **Advance status**: Tap any propagation to open its detail sheet with an animated status stepper, recorded milestone dates, one-tap next-stage action (e.g., **Mark as rooted**, **Mark as potted**), and direct status chips.
+- **Deleting a parent plant**: Existing propagations stay in your tracker with their parent plant link cleared so rooting history is preserved.
+- **Undo delete**: Removing a propagation shows a SnackBar with **Undo** to restore the entry and its milestone dates.
