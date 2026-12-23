@@ -8,6 +8,7 @@ import '../widgets/leaf_icons.dart';
 import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
 import 'achievements_screen.dart';
+import 'deepstats_screen.dart';
 import 'digest_screen.dart';
 import 'export_screen.dart';
 import 'fertilizer_screen.dart';
@@ -111,6 +112,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Export & backup',
       subtitle: 'CSV export and backup restore validation',
       builder: (_) => const ExportScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.chartBar,
+      title: 'Deep statistics',
+      subtitle: 'Per-room, per-species, and adherence trends',
+      builder: (_) => const DeepStatsScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
