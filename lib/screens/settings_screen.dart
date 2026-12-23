@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../widgets/phosphor_shim.dart';
 
 import '../domain/logic/date_utils.dart';
 import '../domain/models/app_preferences.dart';
+import '../domain/models/seasonal_records.dart';
 import '../domain/models/units.dart';
 import '../state/leaflog_controller.dart';
 import '../theme/leaflog_colors.dart';
@@ -49,7 +51,10 @@ class SettingsScreen extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: SelectableText(
                     json,
-                    style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontFamily: 'monospace',
+                    ),
                   ),
                 ),
               ),
@@ -133,8 +138,9 @@ class SettingsScreen extends StatelessWidget {
               ),
               FilledButton(
                 onPressed: () async {
-                  final result =
-                      await controller.importBackupJson(textCtrl.text);
+                  final result = await controller.importBackupJson(
+                    textCtrl.text,
+                  );
                   if (!result.isValid) {
                     setModalState(() => errors = result.errors);
                     return;
@@ -204,7 +210,10 @@ class SettingsScreen extends StatelessWidget {
     );
     if (picked != null) {
       await controller.updatePreferences(
-        prefs.copyWith(reminderHour: picked.hour, reminderMinute: picked.minute),
+        prefs.copyWith(
+          reminderHour: picked.hour,
+          reminderMinute: picked.minute,
+        ),
       );
     }
   }
@@ -289,9 +298,7 @@ class SettingsScreen extends StatelessWidget {
                     size: 18,
                   ),
                   onTap: () => Navigator.of(context).push(
-                    LeafPageRoute(
-                      builder: (_) => const HistoryStatsScreen(),
-                    ),
+                    LeafPageRoute(builder: (_) => const HistoryStatsScreen()),
                   ),
                 ),
               ),
@@ -344,6 +351,28 @@ class SettingsScreen extends StatelessWidget {
                   prefs.copyWith(unitSystem: selected.first),
                 );
               },
+            ),
+            const SizedBox(height: 22),
+            Text('Hemisphere', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              children: [
+                for (final hemisphere in Hemisphere.values)
+                  ChoiceChip(
+                    selected:
+                        (Hemisphere.tryParse(prefs.hemisphere) ??
+                            Hemisphere.northern) ==
+                        hemisphere,
+                    label: Text(hemisphere.label),
+                    onSelected: (_) {
+                      controller.updatePreferences(
+                        prefs.copyWith(hemisphere: hemisphere.storageKey),
+                      );
+                    },
+                  ),
+              ],
             ),
             const SizedBox(height: 22),
             Text('Reminders', style: theme.textTheme.titleMedium),
@@ -415,7 +444,9 @@ class SettingsScreen extends StatelessWidget {
                       size: 20,
                     ),
                     title: const Text('Import data from JSON'),
-                    subtitle: const Text('Validated before replacing local data'),
+                    subtitle: const Text(
+                      'Validated before replacing local data',
+                    ),
                     onTap: () => _importJson(context),
                   ),
                   const Divider(),
@@ -451,9 +482,7 @@ class SettingsScreen extends StatelessWidget {
                   size: 18,
                 ),
                 onTap: () => Navigator.of(context).push(
-                  LeafPageRoute(
-                    builder: (_) => const AboutLicencesScreen(),
-                  ),
+                  LeafPageRoute(builder: (_) => const AboutLicencesScreen()),
                 ),
               ),
             ),
