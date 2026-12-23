@@ -7,6 +7,7 @@ import '../widgets/animated_primitives.dart';
 import '../widgets/leaf_icons.dart';
 import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
+import 'achievements_screen.dart';
 import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
@@ -90,6 +91,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Wishlist',
       subtitle: 'Plants you hope to bring home, with target prices',
       builder: (_) => const WishlistScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.fire,
+      title: 'Streaks & achievements',
+      subtitle: 'Care streaks and milestones from your own history',
+      builder: (_) => const AchievementsScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
