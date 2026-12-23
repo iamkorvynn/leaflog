@@ -168,3 +168,12 @@ shows your current and longest care streaks plus milestones earned from
 your own plants, care logs, and growth notes — first plant, care-action
 totals, streak lengths, rooms, and more. Unlocks are saved on device with
 the date you earned them.
+
+## Reminder Digest & Quiet Hours
+
+**Profile → Reminder digest & quiet hours** previews one daily summary of
+overdue, due-today, and due-tomorrow care, with a digest time and quiet
+hours (overnight windows such as 22:00–07:00 are supported; a digest that
+would land in quiet hours is held until they end). Reminders are
+preference-only in this version — LeafLog does not schedule background
+notifications — and the preview can be copied as plain text.
