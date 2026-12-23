@@ -160,3 +160,11 @@ Keep a list of plants you hope to acquire from **Garden tools → Wishlist**
 target price, and notes. Mark an item acquired when it comes home, then use
 **Add as plant** to start tracking its care. Prices are stored as plain
 amounts; LeafLog does not assume a currency.
+
+## Streaks & Achievements
+
+**Garden tools → Streaks & achievements** (or the sparkle button on Home)
+shows your current and longest care streaks plus milestones earned from
+your own plants, care logs, and growth notes — first plant, care-action
+totals, streak lengths, rooms, and more. Unlocks are saved on device with
+the date you earned them.
