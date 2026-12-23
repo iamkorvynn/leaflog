@@ -99,3 +99,13 @@ Open **Seasonal calendar** from **Garden tools** to see how the current meteorol
 - **Care focus**: Lists practical priorities for the current season.
 - **Seasonal care guide**: Tap the **info** button in the top bar to open a reference sheet comparing all four seasons, including watering and fertilizing pace multipliers.
 - **Next 60 days**: Groups your active plants' upcoming scheduled tasks by month. Tap any task to open that plant's detail screen.
+
+## Fertilizer Calculator
+
+Open **Fertilizer calculator** from **Garden tools** to manage feedings across your garden, or from any **Plant detail** screen (**Fertilizer log**) to filter to a single plant.
+
+- **Mix calculator**: Adjust water volume with the stepper buttons or slider (`0.25–10 L`), enter your label concentration (`mL/L`), and choose a strength preset (**Quarter ¼×**, **Half ½×**, **Full 1×**, or **Double 2×**). The card highlights a simple seasonal suggestion based on the current month and your saved hemisphere.
+- **Log this mix**: Tap **Log this mix** to open the feeding form prefilled with the effective concentration (`mL/L`) and total mix volume (`mL`). Add the product name, optional N-P-K percentages, date, and note.
+- **Nutrient estimates**: When N-P-K values are entered, LeafLog estimates grams delivered using a liquid concentrate density approximation of `1.0 g/mL` (`concentrate mL = (volume mL / 1000) × concentration mL/L`, then `grams ≈ concentrate mL × (pct / 100)`) and displays animated N/P/K bars.
+- **Summary & overdue check**: Shows days since last feed, average interval between feedings, monthly mix volume, and an **Overdue** badge when a plant's last recorded feeding exceeds its configured fertilizing interval.
+- **Undo delete**: Removing a feeding log shows a SnackBar with **Undo** to restore it.
