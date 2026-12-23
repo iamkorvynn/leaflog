@@ -14,6 +14,12 @@ A calm, offline-first Flutter plant-care tracker. **LeafLog starts completely em
 - **Profile & settings**: theme (System / Light / Dark), units (Metric / Imperial), persisted reminder preference (preference-only in v1.0.0 — no background push scheduling), validated JSON backup export/import, clear all data with confirmation, and About & licences.
 - **Design & motion**: Material 3 (`NavigationBar`, tonal cards, floating SnackBars), locked Cream / Deep Olive / Soft Sage / Terracotta palette, bundled Fraunces & DM Sans variable fonts, Phosphor Icons exclusively, custom botanical `CustomPainter` illustrations, Hero transitions, staggered entrances, animated counters/rings/charts, and reduced-motion support.
 
+- **Garden tools** (from Home or Profile): health-score history with trends; manual weather log with watering-forecast adjustment; seasonal care calendar with hemisphere support; fertilizer mix calculator + feeding log; light-exposure log with adequacy analysis; pest & disease tracker with treatments; propagation tracker; tags/collections with bulk archive/water/tag; wishlist with priorities and target prices; streaks & achievements; reminder digest preview with quiet hours (preference-only); CSV export and detailed backup restore validation; deep statistics by room/species with weekly adherence and a consistency score.
+
+See [USER_GUIDE.md](USER_GUIDE.md) for how each tool works,
+[ARCHITECTURE.md](ARCHITECTURE.md) for the codebase layout, and
+[CHANGELOG.md](CHANGELOG.md) for release notes.
+
 ## Privacy & Local-Only Design
 
 LeafLog stores 100% of your data locally in an on-device SQLite database (`leaflog.sqlite`). There are no accounts, cloud sync services, analytics, or network calls.
