@@ -13,6 +13,7 @@ import '../widgets/plant_card.dart';
 import 'add_edit_plant_screen.dart';
 import 'plant_detail_screen.dart';
 import 'tags_screen.dart';
+import 'wishlist_screen.dart';
 
 /// Plants collection screen with search, room chips, light/due filters,
 /// sorting, grid/list toggle, and empty/no-results states.
@@ -251,6 +252,17 @@ class _PlantsScreenState extends State<PlantsScreen> {
                       ],
                     ),
                   ),
+                  IconButton.filledTonal(
+                    tooltip: 'Wishlist',
+                    onPressed: () => Navigator.of(context).push(
+                      LeafPageRoute(builder: (_) => const WishlistScreen()),
+                    ),
+                    icon: const PhosphorIcon(
+                      PhosphorIconsRegular.sparkle,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   IconButton.filledTonal(
                     tooltip: 'Tags & bulk actions',
                     onPressed: () => Navigator.of(context).push(
