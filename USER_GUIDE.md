@@ -88,3 +88,14 @@ Open **Weather & forecast** from **Garden tools** or the **Weather & watering fo
 - **Watering adjustment**: Computes a day shift from `-2` to `+3` days based on recent observations (heavy rain ≥5 mm in 2 days `+2`, rainy condition `+1`, humidity ≥75% `+1`, low humidity ≤30% `-1`, temperature ≥30°C `-1`, ≤10°C `+1`, dry + hot `-1`, windy `-1`). If no entry was logged in the last 3 days, the forecast is marked stale and paused.
 - **Apply to watering**: When the adjustment is positive, tap **Apply to watering** and confirm to snooze your active plants' watering schedules by those days. If the adjustment is 0 or negative, no delay is applied automatically.
 - **Undo delete**: Removing a weather entry shows a SnackBar with **Undo** to restore it.
+
+
+## Seasonal Calendar
+
+Open **Seasonal calendar** from **Garden tools** to see how the current meteorological season shapes your plant care across the next 60 days.
+
+- **Season progress**: Displays your current season, hemisphere month span, an animated progress ring, and the countdown to the next season change.
+- **Hemisphere toggle**: Switch between **Northern** and **Southern** hemisphere right on the calendar screen or under **Profile & settings → Hemisphere**. Your choice is saved locally.
+- **Care focus**: Lists practical priorities for the current season.
+- **Seasonal care guide**: Tap the **info** button in the top bar to open a reference sheet comparing all four seasons, including watering and fertilizing pace multipliers.
+- **Next 60 days**: Groups your active plants' upcoming scheduled tasks by month. Tap any task to open that plant's detail screen.
