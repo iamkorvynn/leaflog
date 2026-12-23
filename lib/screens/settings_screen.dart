@@ -13,6 +13,7 @@ import '../widgets/animated_primitives.dart';
 import '../widgets/leaf_icons.dart';
 import 'about_licences_screen.dart';
 import 'digest_screen.dart';
+import 'export_screen.dart';
 import 'history_stats_screen.dart';
 
 /// Profile & settings screen: theme, units, reminder preference (explicitly
@@ -472,6 +473,20 @@ class SettingsScreen extends StatelessWidget {
                       'Validated before replacing local data',
                     ),
                     onTap: () => _importJson(context),
+                  ),
+                  const Divider(),
+                  ListTile(
+                    leading: const PhosphorIcon(
+                      PhosphorIconsRegular.fileText,
+                      size: 20,
+                    ),
+                    title: const Text('Export & backup tools'),
+                    subtitle: const Text(
+                      'CSV export and restore validation',
+                    ),
+                    onTap: () => Navigator.of(context).push(
+                      LeafPageRoute(builder: (_) => const ExportScreen()),
+                    ),
                   ),
                   const Divider(),
                   ListTile(
