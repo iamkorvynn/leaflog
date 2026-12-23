@@ -12,6 +12,7 @@ import '../widgets/leaf_icons.dart';
 import '../widgets/leaf_illustrations.dart';
 import '../widgets/stat_tile.dart';
 import '../widgets/weekly_care_chart.dart';
+import 'deepstats_screen.dart';
 
 /// Global care statistics & filterable history log screen.
 class HistoryStatsScreen extends StatefulWidget {
@@ -43,6 +44,15 @@ class _HistoryStatsScreenState extends State<HistoryStatsScreen> {
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowLeft, size: 22),
         ),
         title: const Text('History & stats'),
+        actions: [
+          IconButton(
+            tooltip: 'Deep statistics',
+            onPressed: () => Navigator.of(context).push(
+              LeafPageRoute(builder: (_) => const DeepStatsScreen()),
+            ),
+            icon: const PhosphorIcon(PhosphorIconsRegular.chartBar, size: 20),
+          ),
+        ],
       ),
       body: allLogs.isEmpty
           ? const LeafEmptyState(
