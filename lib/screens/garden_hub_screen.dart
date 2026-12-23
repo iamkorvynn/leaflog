@@ -12,6 +12,7 @@ import 'health_screen.dart';
 import 'history_stats_screen.dart';
 import 'light_screen.dart';
 import 'pest_screen.dart';
+import 'propagation_screen.dart';
 import 'seasonal_screen.dart';
 import 'weather_screen.dart';
 
@@ -69,6 +70,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Pests & disease',
       subtitle: 'Track incidents, treatments, and recovery',
       builder: (_) => const PestScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.plant,
+      title: 'Propagation',
+      subtitle: 'Track cuttings, divisions, and rooting progress',
+      builder: (_) => const PropagationScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
