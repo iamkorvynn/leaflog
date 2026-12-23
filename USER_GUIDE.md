@@ -109,3 +109,13 @@ Open **Fertilizer calculator** from **Garden tools** to manage feedings across y
 - **Nutrient estimates**: When N-P-K values are entered, LeafLog estimates grams delivered using a liquid concentrate density approximation of `1.0 g/mL` (`concentrate mL = (volume mL / 1000) × concentration mL/L`, then `grams ≈ concentrate mL × (pct / 100)`) and displays animated N/P/K bars.
 - **Summary & overdue check**: Shows days since last feed, average interval between feedings, monthly mix volume, and an **Overdue** badge when a plant's last recorded feeding exceeds its configured fertilizing interval.
 - **Undo delete**: Removing a feeding log shows a SnackBar with **Undo** to restore it.
+
+## Light Log
+
+Open **Light log** from **Garden tools** to view entries across your garden grouped by plant, or from any **Plant detail** screen to filter to a single plant with an adequacy summary ring.
+
+- **Log light exposure**: Pick a plant, drag the hours slider (`0–16 h` in `0.5 h` steps), optionally record an illuminance reading in **lux**, add a spot/location and date, and save a note. The form previews live adequacy and lux category labels as you adjust values.
+- **Target ranges**: LeafLog compares daily hours against documented bands by plant light level: **Low** (`2–4 h`), **Medium** (`4–6 h`), **Bright indirect** (`6–8 h`), and **Direct sun** (`6–10 h`).
+- **Adequacy analysis**: Shows percent on target, Low/Adequate/High counts, 7-day average daily hours, consecutive adequate-day streak, and tailored placement advice.
+- **Weekly light bars**: An animated 6-week bar chart highlights daily averages (with a shaded target band when scoped to a single plant). Tap any bar or week label to inspect that week.
+- **Undo delete**: Removing a light entry shows a SnackBar with **Undo** to restore it.
