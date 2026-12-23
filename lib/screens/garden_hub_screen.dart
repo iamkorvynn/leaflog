@@ -11,6 +11,7 @@ import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
 import 'light_screen.dart';
+import 'pest_screen.dart';
 import 'seasonal_screen.dart';
 import 'weather_screen.dart';
 
@@ -62,6 +63,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Light log',
       subtitle: 'Log daily light exposure and check adequacy',
       builder: (_) => const LightScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsFill.warningCircle,
+      title: 'Pests & disease',
+      subtitle: 'Track incidents, treatments, and recovery',
+      builder: (_) => const PestScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
