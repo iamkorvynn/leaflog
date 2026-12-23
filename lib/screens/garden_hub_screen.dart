@@ -9,6 +9,7 @@ import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
+import 'weather_screen.dart';
 
 class _HubEntry {
   const _HubEntry({
@@ -34,6 +35,12 @@ class GardenHubScreen extends StatelessWidget {
           title: 'Health history',
           subtitle: 'Track plant health scores and trends over time',
           builder: (_) => const HealthScreen(),
+        ),
+        _HubEntry(
+          icon: PhosphorIconsDuotone.cloudRain,
+          title: 'Weather & forecast',
+          subtitle: 'Log local weather and adjust watering schedules',
+          builder: (_) => const WeatherScreen(),
         ),
         _HubEntry(
           icon: PhosphorIconsDuotone.chartBar,
