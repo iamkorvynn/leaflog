@@ -78,3 +78,13 @@ Open **Health history** from **Garden tools** to view scores across your garden,
 - **Record snapshot**: Pick a plant, drag the 0–100 score slider (or tap **Use current computed score** to pull the plant's schedule adherence score), choose a date, and add an optional note.
 - **Undo delete**: Removing a snapshot shows a SnackBar with **Undo** to restore it.
 - **Check-in nudge**: If no snapshot exists or the latest is older than 14 days, LeafLog highlights that it is time for a fresh check-in.
+
+## Weather & Forecast
+
+Open **Weather & forecast** from **Garden tools** or the **Weather & watering forecast** shortcut on **Today**. LeafLog never fetches or invents weather data — all observations are entered manually.
+
+- **Log weather**: Choose a condition (Sunny, Cloudy, Rainy, Humid, Dry, Cold, Hot, or Windy), optionally enter temperature (in your Metric or Imperial unit), humidity (0–100%), rainfall (0–500 mm), a date, and a short note.
+- **7-day summary**: Shows average temperature, average humidity, total rainfall, dominant condition, and a daily rainfall bar chart across the past 7 days.
+- **Watering adjustment**: Computes a day shift from `-2` to `+3` days based on recent observations (heavy rain ≥5 mm in 2 days `+2`, rainy condition `+1`, humidity ≥75% `+1`, low humidity ≤30% `-1`, temperature ≥30°C `-1`, ≤10°C `+1`, dry + hot `-1`, windy `-1`). If no entry was logged in the last 3 days, the forecast is marked stale and paused.
+- **Apply to watering**: When the adjustment is positive, tap **Apply to watering** and confirm to snooze your active plants' watering schedules by those days. If the adjustment is 0 or negative, no delay is applied automatically.
+- **Undo delete**: Removing a weather entry shows a SnackBar with **Undo** to restore it.
