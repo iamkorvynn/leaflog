@@ -14,6 +14,7 @@ import 'light_screen.dart';
 import 'pest_screen.dart';
 import 'propagation_screen.dart';
 import 'seasonal_screen.dart';
+import 'tags_screen.dart';
 import 'weather_screen.dart';
 
 class _HubEntry {
@@ -76,6 +77,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Propagation',
       subtitle: 'Track cuttings, divisions, and rooting progress',
       builder: (_) => const PropagationScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsRegular.list,
+      title: 'Tags & bulk actions',
+      subtitle: 'Group plants into collections and act in bulk',
+      builder: (_) => const TagsScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
