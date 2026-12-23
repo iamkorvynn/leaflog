@@ -144,3 +144,11 @@ Open **Propagation** from **Garden tools** to track cuttings and divisions acros
 - **Advance status**: Tap any propagation to open its detail sheet with an animated status stepper, recorded milestone dates, one-tap next-stage action (e.g., **Mark as rooted**, **Mark as potted**), and direct status chips.
 - **Deleting a parent plant**: Existing propagations stay in your tracker with their parent plant link cleared so rooting history is preserved.
 - **Undo delete**: Removing a propagation shows a SnackBar with **Undo** to restore the entry and its milestone dates.
+
+## Tags & Bulk Actions
+
+Group plants with tags (for example "balcony" or "pet safe") from
+**Garden tools → Tags & bulk actions** or the leaf button on **My plants**.
+Tap a tag collection to filter the list, select plants with the checkboxes,
+then archive, unarchive, water, or tag them all at once. Tag names are
+stored lower-case; duplicates are ignored.
