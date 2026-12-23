@@ -8,6 +8,7 @@ import '../widgets/leaf_icons.dart';
 import '../widgets/phosphor_shim.dart';
 import 'about_licences_screen.dart';
 import 'achievements_screen.dart';
+import 'digest_screen.dart';
 import 'fertilizer_screen.dart';
 import 'health_screen.dart';
 import 'history_stats_screen.dart';
@@ -97,6 +98,12 @@ class GardenHubScreen extends StatelessWidget {
       title: 'Streaks & achievements',
       subtitle: 'Care streaks and milestones from your own history',
       builder: (_) => const AchievementsScreen(),
+    ),
+    _HubEntry(
+      icon: PhosphorIconsDuotone.bell,
+      title: 'Reminder digest',
+      subtitle: 'Daily care summary with quiet hours',
+      builder: (_) => const DigestScreen(),
     ),
     _HubEntry(
       icon: PhosphorIconsDuotone.chartBar,
