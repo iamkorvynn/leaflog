@@ -69,7 +69,8 @@ abstract final class UnitConverter {
     UnitSystem unit, {
     int decimals = 1,
   }) {
-    final value = lengthFromCm(deltaCm, unit);
+    final raw = lengthFromCm(deltaCm, unit);
+    final value = raw.abs() < 1e-9 ? 0.0 : raw;
     final sign = value > 0 ? '+' : '';
     final formatted = _trimTrailingZero(value, decimals);
     return '$sign$formatted ${unit.lengthSuffix}';
