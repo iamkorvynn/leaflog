@@ -14,7 +14,6 @@ dependencies:
   sqlite3_flutter_libs: ^0.5.26
   path_provider: ^2.1.5
   path: ^1.9.1
-  phosphor_flutter: ^2.1.0
   image_picker: ^1.1.2
 
 dev_dependencies:
@@ -51,3 +50,19 @@ flutter:
           weight: 600
         - asset: assets/fonts/DMSans.ttf
           weight: 700
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf
+          weight: 400
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/fonts/Phosphor-Bold.ttf
+          weight: 400
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
+          weight: 400
+    - family: PhosphorDuotone
+      fonts:
+        - asset: assets/fonts/Phosphor-Duotone.ttf
+          weight: 400
